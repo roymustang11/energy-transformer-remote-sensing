@@ -1,0 +1,36 @@
+project:
+  name: energy_based_transformer_remote_sensing
+  release_stage: preview
+
+data:
+  event_table: sample_data/sample_event_table.csv
+  sar_features:
+    - s1_vv
+    - s1_vh
+    - s1_vv_vh_ratio
+  optical_features:
+    - s2_b2
+    - s2_b3
+    - s2_b4
+    - s2_b8
+    - ndvi
+    - evi
+    - ndwi
+  targets:
+    - soil_moisture
+    - lai
+    - plant_height_cm
+
+model:
+  family: energy_based_transformer
+  hidden_dim: 128
+  transformer_layers: 2
+  attention_heads: 4
+  energy_margin: 1.0
+  energy_loss_weight: 0.25
+
+training:
+  batch_size: 32
+  max_epochs: 100
+  learning_rate: 0.0003
+  seed: 11

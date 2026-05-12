@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and checkpoints
+data/raw/
+data/processed/
+*.pt
+*.pth
+*.ckpt
+*.SAFE/
+*.SAFE.zip
+*.tif
+*.tiff
+
+# Outputs
+outputs/
+runs/
+wandb/
+
+# OS files
+.DS_Store
+Thumbs.db
