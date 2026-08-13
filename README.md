@@ -1,64 +1,96 @@
 # Energy-Based Transformer for Remote Sensing Retrieval
 
-> Public repository scaffold for a submitted research project. The full training code, preprocessing scripts, trained model checkpoints, and reproducibility package will be released after acceptance of the associated research paper.
+> **Repository under active development**
+>
+> This repository accompanies the research project **“An Iterative Energy-Based Multimodal Transformer for Joint Retrieval of Wheat Soil Moisture, Leaf Area Index, and Plant Height From Sentinel-1 and Sentinel-2 Observations.”**
+>
+> The complete research code and reproducibility package will be released following acceptance/publication of the associated paper.
 
-This project investigates an energy-based transformer framework for field-scale retrieval of wheat biophysical and soil variables from multimodal remote sensing observations. The work combines Sentinel-1 SAR, Sentinel-2 optical features, and field survey measurements to estimate variables such as soil moisture, leaf area index, and plant height.
-
-The repository is currently structured as a professional preview of the research software. It documents the modeling design, expected data format, planned reproducibility workflow, and representative figures, while keeping the complete implementation private during peer review.
+This project develops an **iterative energy-based multimodal Transformer (iEBT)** for joint retrieval of wheat **soil moisture (SM), leaf area index (LAI), and plant height (PH)** using Sentinel-1 SAR, Sentinel-2 optical observations, and temporal/phenological predictors.
 
 ## Research Focus
 
-The central idea is to move beyond standard regression-only retrieval models by learning a compatibility function between remote sensing observations and target variable states. The model assigns lower energy to physically and statistically consistent observation-target tuples and higher energy to mismatched or corrupted tuples.
+The framework combines:
 
-The proposed system includes:
+- Sentinel-1 SAR and Sentinel-2 optical observations;
+- temporal and phenological predictors;
+- multimodal Transformer fusion;
+- joint prediction of SM, LAI, and PH;
+- learned observation-state compatibility through an energy function;
+- iterative energy-based refinement of initial predictions;
+- field-grouped, cross-site, and cross-campaign evaluation.
 
-- multimodal temporal feature processing for Sentinel-1 and Sentinel-2 observations;
-- transformer-based fusion of SAR, optical, and phenological information;
-- multi-target regression for agronomic and soil variables;
-- an energy head for compatibility scoring;
-- iterative refinement of target estimates using learned energy feedback;
-- comparison against conventional machine learning and deep learning baselines.
+## Study Overview
+
+The study uses **700 field-satellite observations** collected from **45 agricultural fields across 10 sampling sites** in Varanasi, India.
+
+| Campaign | Sites | Fields | Observations |
+| --- | --- | --- | ---: |
+| 2019–2020 | S01–S03 | F01–F20 | 184 |
+| 2023 | S04–S07 | F21–F32 | 325 |
+| 2024 | S08–S10 | F33–F45 | 191 |
+| **Total** | **S01–S10** | **F01–F45** | **700** |
 
 ## Architecture Preview
 
 ![Iterative energy-based transformer architecture](docs/figures/architecture_iterative_ebt.png)
 
-The model family uses separate encoders for SAR and optical observations, a fusion transformer for cross-modal interaction, and task heads for both target prediction and energy scoring. The energy component is trained to distinguish valid field observation-target combinations from corrupted or mismatched alternatives.
+The model uses separate encoders for SAR, optical, and temporal inputs, followed by Transformer-based multimodal fusion. An initial joint `[SM, LAI, PH]` estimate is subsequently refined by minimizing a learned observation-state compatibility energy.
 
 ## Workflow Overview
 
 ![Remote sensing workflow](docs/figures/workflow_iterative_ebt.png)
 
-The broader workflow covers remote sensing data preparation, field-event matching, quality control, modeling, baseline comparison, and map-level inference. The final public release will include scripts for each reproducible stage that can be shared without restricted data.
+The workflow includes satellite preprocessing, field-satellite temporal matching, predictor construction, quality control, model training, validation, ablation experiments, and retrieval diagnostics.
 
-## Study Context
+## Study Area
 
 ![Study area](docs/figures/study_area.png)
 
-The case study is organized around field-level wheat observations linked with satellite acquisitions. The processing workflow is designed for geospatial data handling, remote sensing feature extraction, temporal matching, quality control, and model-ready tabular dataset construction.
+Field observations were collected from wheat-growing areas across 10 sampling sites (S01–S10) within Varanasi district, Uttar Pradesh, India.
 
 ## Example Energy Landscape
 
 ![Energy landscape example](docs/figures/energy_landscape_example.png)
 
-The energy landscape is used as a diagnostic view of how the model scores candidate target states. Lower-energy regions indicate target combinations that are more compatible with the observed multimodal input.
+Lower-energy regions represent candidate crop states with greater learned compatibility with the corresponding multimodal observations.
+
+## Data Modalities
+
+The final predictor set includes:
+
+- **Sentinel-1:** VV, VH, and VV/VH ratio;
+- **Sentinel-2:** B2–B8, B8A, B11, B12, NDVI, EVI, NDRE, and NDMI;
+- **Temporal predictors:** satellite acquisition offsets and season-relative phenological information;
+- **Targets:** soil moisture, leaf area index, and plant height.
+
+## Evaluation
+
+The study includes:
+
+- five-fold **field-grouped cross-validation**;
+- **leave-one-site-out** validation;
+- **leave-one-campaign-out** validation;
+- SAR/optical modality ablation;
+- refinement-depth experiments;
+- terminal-energy retrieval diagnostics.
 
 ## Repository Status
 
-This repository is intentionally staged.
-
-| Component | Current status |
+| Component | Status |
 | --- | --- |
 | README and documentation | Available |
 | Architecture and workflow figures | Available |
+| Study-area figure | Available |
 | Sample data schema | Available |
-| Minimal illustrative PyTorch skeleton | Available |
-| Full preprocessing pipeline | To be released after paper acceptance |
-| Full model implementation | To be released after paper acceptance |
-| Experiment configs and trained checkpoints | To be released after paper acceptance where permitted |
-| Reproducibility notebooks | To be released after paper acceptance |
+| Illustrative PyTorch skeleton | Available |
+| Full preprocessing pipeline | In development |
+| Full model implementation | In development |
+| Experiment configurations | In development |
+| Reproducibility notebooks | In development |
+| Trained checkpoints | Planned where permitted |
 
-## Planned Repository Structure
+## Repository Structure
 
 ```text
 .
@@ -84,54 +116,39 @@ This repository is intentionally staged.
     `-- README.md
 ```
 
-After acceptance, the `src/`, `configs/`, `notebooks/`, and `tests/` directories will be populated with the complete research implementation and reproducibility assets.
-
-## Data Modalities
-
-The research workflow uses event-level records that link field measurements with temporally matched satellite observations.
-
-Expected feature groups include:
-
-- Sentinel-1 SAR: VV, VH, and derived SAR ratios or temporal summaries;
-- Sentinel-2 optical: spectral bands and vegetation/water indices such as NDVI, EVI, and NDWI;
-- field survey targets: soil moisture, leaf area index, plant height, and related agronomic measurements;
-- metadata: acquisition dates, sampling dates, field identifiers, geolocation, and campaign year.
-
-Only a small synthetic schema example is included at this stage. Raw satellite products, field survey files, private working tables, and model checkpoints are not included in the preview release.
-
-## Technical Scope
-
-The complete release is planned to document practical experience across:
-
-- PyTorch model development for transformer and energy-based learning;
-- remote sensing data preparation for Sentinel-1 SAR and Sentinel-2 optical imagery;
-- geospatial processing, event matching, and field-level feature construction;
-- supervised and energy-based multi-target regression;
-- model evaluation, ablation studies, and diagnostic figure generation.
-
 ## Illustrative Code
 
-The file `examples/energy_transformer_skeleton.py` contains a compact PyTorch example showing the main software pattern: branch encoders, transformer fusion, target embedding, regression head, energy scoring, and margin-based energy loss. It is not the full research implementation.
+`examples/energy_transformer_skeleton.py` provides a compact PyTorch example of the main model components. It is **not the complete implementation used for the manuscript experiments**.
+
+## Code and Data Availability
+
+The complete preprocessing, training, evaluation, and reproducibility code will be released through this repository following acceptance/publication of the associated paper.
+
+A sample data schema is currently provided. Field-observation data are not publicly distributed at this stage but may be made available **upon reasonable request and subject to applicable institutional, project, and data-sharing restrictions**.
+
+Data, code, or research-material requests can be submitted through the repository **Issues** page.
 
 ## Intended Use
 
-This repository is meant to demonstrate the research direction, software organization, and engineering scope of the project before the full release. It is suitable for:
+The current repository is intended to:
 
-- understanding the proposed energy-based transformer design;
-- reviewing the expected data schema;
-- seeing how the public codebase will be organized;
-- tracking the release of code after paper acceptance.
+- document the research methodology;
+- provide representative figures and example code;
+- describe the expected data structure; and
+- track development of the full reproducibility release.
 
-It is not yet suitable for reproducing the submitted experiments.
+The current version is **not yet intended to reproduce the complete manuscript results**.
 
 ## Citation
 
-A citation entry will be added when the paper is accepted or available online.
+A formal citation and BibTeX entry will be added when the associated paper is publicly available.
 
 ## License
 
-No open-source license is applied to the full research implementation at this preview stage. Documentation and illustrative examples are provided for evaluation and discussion only. A final license will be selected before the full code release.
+A final open-source license will be selected before release of the complete research implementation. Third-party datasets and satellite products remain subject to their respective licenses.
 
 ## Release Note
 
-The full code will be made publicly available upon acceptance of the associated research paper.
+**Current status:** Active development.
+
+The complete research implementation and reproducibility package will be released following acceptance/publication of the associated paper.
